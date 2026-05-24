@@ -1,6 +1,6 @@
 <script setup>
 import { useFadeIn } from '@/composables/useFadeIn'
-import img2 from '@/assets/images/img2.jpeg'
+import cover from '@/assets/images/cover.jpeg'
 import img3 from '@/assets/images/img3.jpeg'
 
 const { el: leftEl, isVisible: leftVisible } = useFadeIn()
@@ -38,12 +38,12 @@ const highlights = [
         >
           <!-- Photo / visual block -->
           <div class="relative">
-            <!-- Main procedural photo: endoscopy close-up -->
-            <div class="relative w-full max-w-sm mx-auto rounded-3xl overflow-hidden shadow-xl aspect-[4/5] flex items-end">
+            <!-- Main profile photo: cover image cropped to face -->
+            <div class="relative w-full max-w-sm mx-auto rounded-3xl overflow-hidden shadow-2xl ring-1 ring-slate-200 aspect-[4/5] flex items-end">
               <img
-                :src="img2"
-                alt="Dr. Asif Raza Zaidi performing an endoscopy procedure"
-                class="absolute inset-0 w-full h-full object-cover object-center"
+                :src="cover"
+                alt="Dr. Syed Asif Raza Zaidi — Gastroenterologist & Hepatologist, Lahore"
+                class="absolute inset-0 w-full h-full object-cover object-right-top"
                 loading="lazy"
               />
               <!-- Gradient overlay -->

@@ -94,14 +94,10 @@ function smoothScroll(href) {
             :href="link.href"
             @click.prevent="smoothScroll(link.href)"
             :class="[
-              'px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200',
+              'px-3 py-2 text-sm font-medium transition-colors duration-200',
               activeSection === link.id
-                ? isScrolled
-                  ? 'text-brand-600 bg-brand-50 font-semibold'
-                  : 'text-white bg-white/20 font-semibold'
-                : isScrolled
-                  ? 'text-slate-600 hover:text-brand-600 hover:bg-brand-50'
-                  : 'text-white/75 hover:text-white hover:bg-white/10',
+                ? isScrolled ? 'text-brand-600 font-semibold' : 'text-white font-semibold'
+                : isScrolled ? 'text-slate-500 hover:text-brand-600' : 'text-white/70 hover:text-white',
             ]"
             :aria-current="activeSection === link.id ? 'true' : undefined"
           >

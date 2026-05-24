@@ -1,5 +1,5 @@
 <script setup>
-import img1 from '@/assets/images/img1.jpeg'
+import cover from '@/assets/images/cover.jpeg'
 
 function scrollToVideos() {
   document.querySelector('#videos')?.scrollIntoView({ behavior: 'smooth' })
@@ -9,154 +9,104 @@ function scrollToVideos() {
 <template>
   <section
     id="home"
-    class="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-brand-950 via-brand-800 to-teal-700"
+    class="relative min-h-screen flex items-end sm:items-center overflow-hidden"
     aria-label="Hero"
   >
-    <!-- Ambient blobs -->
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
-      <div class="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full bg-brand-600/30 blur-3xl"></div>
-      <div class="absolute top-1/2 -right-24 w-[400px] h-[400px] rounded-full bg-teal-500/20 blur-3xl"></div>
-      <div class="absolute -bottom-24 left-1/3 w-[350px] h-[350px] rounded-full bg-brand-400/20 blur-3xl"></div>
+    <!-- ── Full-bleed cover image ──────────────────────────────────────────────── -->
+    <div class="absolute inset-0" aria-hidden="true">
+      <img
+        :src="cover"
+        alt=""
+        class="w-full h-full object-cover object-right-top"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <!-- Mobile: bottom-to-top → doctor visible at top, text readable at bottom -->
+      <div class="absolute inset-0 sm:hidden bg-gradient-to-t from-brand-950 via-brand-950/85 to-brand-950/15"></div>
+      <!-- Desktop: left-to-right → text crisp on left, doctor visible on right -->
+      <div class="absolute inset-0 hidden sm:block bg-gradient-to-r from-brand-950 via-brand-950/75 lg:via-brand-950/60 to-brand-950/30 lg:to-brand-950/10"></div>
+      <!-- Top vignette (both) -->
+      <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-brand-950/60 to-transparent"></div>
     </div>
 
-    <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20 lg:pt-36 lg:pb-28">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+    <!-- Ambient glows -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute -top-32 -left-32 w-[600px] h-[600px] rounded-full bg-brand-600/20 blur-3xl"></div>
+      <div class="absolute bottom-0 left-1/4 w-[400px] h-[400px] rounded-full bg-teal-500/10 blur-3xl"></div>
+    </div>
 
-        <!-- ── Text column ── -->
-        <div class="order-2 lg:order-1 text-center lg:text-left">
+    <!-- ── Text content ─────────────────────────────────────────────────────────── -->
+    <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-20 sm:pt-28 sm:pb-24 lg:pt-40 lg:pb-32">
+      <div class="max-w-xl lg:max-w-2xl">
 
-          <!-- Verified badge -->
-          <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-2 mb-6 backdrop-blur-sm">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
-            <span class="text-white/90 text-xs sm:text-sm font-medium">
-              FCPS · MRCPS Glasgow 🇬🇧 · MACG USA 🇺🇸
-            </span>
-          </div>
-
-          <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-6xl font-black text-white leading-[1.1] mb-4">
-            Dr. Syed Asif<br />
-            <span class="text-teal-300">Raza Zaidi</span>
-          </h1>
-
-          <p class="text-xl sm:text-2xl font-semibold text-white/80 mb-2">
-            Gastroenterologist &amp; Hepatologist
-          </p>
-          <p class="text-sm sm:text-base font-medium text-teal-300 mb-8">
-            Asst. Professor of Gastroenterology · Sheikh Zayed Hospital, Lahore
-          </p>
-          <p class="text-base sm:text-lg text-white/55 max-w-lg mx-auto lg:mx-0 mb-10">
-            20+ years helping patients understand and overcome gut &amp; liver
-            conditions in Lahore, Pakistan — in Urdu and English.
-          </p>
-
-          <!-- CTA buttons -->
-          <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-            <a
-              href="https://wa.me/923033551115?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20Dr.%20Zaidi."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white text-brand-800 font-bold text-base shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all active:scale-95 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-800"
-            >
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-              </svg>
-              Book Appointment
-            </a>
-            <button
-              @click="scrollToVideos"
-              class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border-2 border-white/30 text-white font-semibold text-base hover:bg-white/10 hover:border-white/50 transition-all active:scale-95 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-800"
-            >
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
-              Watch Health Videos
-            </button>
-          </div>
-
-          <!-- Stats strip -->
-          <div class="mt-12 flex flex-wrap justify-center lg:justify-start gap-x-8 gap-y-4">
-            <div class="text-center lg:text-left">
-              <p class="text-3xl sm:text-4xl font-black text-white">20<span class="text-teal-300">+</span></p>
-              <p class="text-white/50 text-xs sm:text-sm font-medium mt-0.5">Years Experience</p>
-            </div>
-            <div class="hidden sm:block w-px bg-white/15 self-stretch"></div>
-            <div class="text-center lg:text-left">
-              <p class="text-3xl sm:text-4xl font-black text-white">100<span class="text-teal-300">%</span></p>
-              <p class="text-white/50 text-xs sm:text-sm font-medium mt-0.5">Patient Satisfaction</p>
-            </div>
-            <!-- <div class="hidden sm:block w-px bg-white/15 self-stretch"></div> -->
-            <!-- <div class="text-center lg:text-left">
-              <p class="text-3xl sm:text-4xl font-black text-white">4<span class="text-teal-300"> </span></p>
-              <p class="text-white/50 text-xs sm:text-sm font-medium mt-0.5">Clinic Locations</p>
-            </div> -->
-            <div class="hidden sm:block w-px bg-white/15 self-stretch"></div>
-            <div class="text-center lg:text-left">
-              <p class="text-3xl sm:text-4xl font-black text-white">Rs.<span class="text-teal-300">4K</span></p>
-              <p class="text-white/50 text-xs sm:text-sm font-medium mt-0.5">Starting Fee</p>
-            </div>
-          </div>
+        <!-- Live badge -->
+        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-2 mb-7 backdrop-blur-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
+          <span class="text-white/90 text-xs sm:text-sm font-medium tracking-wide">
+            FCPS · MRCPS Glasgow 🇬🇧 · MACG USA 🇺🇸
+          </span>
         </div>
 
-        <!-- ── Photo column ── -->
-        <div class="order-1 lg:order-2 flex justify-center">
-          <!-- Outer container with padding creates a clear zone for the floating badges -->
-          <div class="relative pt-10 pb-10 pl-10 pr-10">
-            <!-- Glow ring -->
-            <div
-              aria-hidden="true"
-              class="absolute inset-4 rounded-3xl bg-teal-400/20 blur-2xl scale-110"
-            ></div>
+        <!-- Name -->
+        <h1 class="font-black text-white leading-[1.05] mb-5"
+            style="font-size: clamp(2.5rem, 6vw, 4.5rem);">
+          Dr. Syed Asif<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-cyan-300 to-teal-200">
+            Raza Zaidi
+          </span>
+        </h1>
 
-            <!-- Photo frame -->
-            <div
-              class="relative w-64 h-72 sm:w-80 sm:h-96 lg:w-[22rem] lg:h-[26rem] rounded-3xl overflow-hidden border border-white/20 shadow-2xl flex items-end justify-center"
-            >
-              <!-- Doctor portrait -->
-              <img
-                :src="img1"
-                alt="Dr. Syed Asif Raza Zaidi — Gastroenterologist & Hepatologist"
-                class="absolute inset-0 w-full h-full object-cover object-top"
-                loading="eager"
-              />
+        <!-- Specialty -->
+        <p class="text-xl sm:text-2xl font-semibold text-white/85 mb-1.5">
+          Gastroenterologist &amp; Hepatologist
+        </p>
+        <p class="text-sm sm:text-base font-medium text-teal-300/90 mb-8">
+          Asst. Professor of Gastroenterology · Sheikh Zayed Hospital, Lahore
+        </p>
+        <p class="text-base sm:text-lg text-white/55 max-w-lg mb-10 leading-relaxed">
+          20+ years helping patients understand and overcome gut &amp; liver
+          conditions in Lahore, Pakistan — in Urdu and English.
+        </p>
 
-              <!-- Credential card overlay at bottom -->
-              <div class="relative z-10 w-full bg-gradient-to-t from-brand-950/90 to-transparent p-4 pt-10">
-                <p class="text-white font-bold text-sm">Dr. Syed Asif Raza Zaidi</p>
-                <p class="text-teal-300 text-xs font-medium">MBBS · FCPS · MRCPS (Glasgow)</p>
-              </div>
-            </div>
+        <!-- CTA buttons -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a
+            href="https://wa.me/923033551115?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20Dr.%20Zaidi."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white text-brand-800 font-bold text-base shadow-2xl hover:shadow-white/20 hover:-translate-y-0.5 transition-all active:scale-95 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-800"
+          >
+            <svg class="w-5 h-5 text-emerald-500" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Book Appointment
+          </a>
+          <button
+            @click="scrollToVideos"
+            class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full border-2 border-white/30 text-white font-semibold text-base hover:bg-white/10 hover:border-white/60 transition-all active:scale-95 backdrop-blur-sm focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-800"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            Watch Health Videos
+          </button>
+        </div>
 
-            <!-- Floating badge: years exp — sits in the bottom-left padding zone -->
-            <div
-              class="absolute bottom-0 left-0 bg-white rounded-2xl shadow-xl px-4 py-2.5 flex items-center gap-2.5"
-              aria-hidden="true"
-            >
-              <div class="w-9 h-9 rounded-xl bg-brand-100 flex items-center justify-center flex-shrink-0">
-                <svg class="w-5 h-5 text-brand-600" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
-                </svg>
-              </div>
-              <div>
-                <p class="text-xs text-slate-500 font-medium">Experience</p>
-                <p class="text-slate-900 font-black text-sm leading-none">20+ Years</p>
-              </div>
-            </div>
-
-            <!-- Floating badge: verified — sits in the top-right padding zone -->
-            <div
-              class="absolute top-0 right-0 bg-white rounded-2xl shadow-xl px-4 py-2.5 flex items-center gap-2"
-              aria-hidden="true"
-            >
-              <div class="w-9 h-9 rounded-xl bg-emerald-100 flex items-center justify-center flex-shrink-0">
-                <svg class="w-5 h-5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                </svg>
-              </div>
-              <div>
-                <p class="text-xs text-slate-500 font-medium">PMDC</p>
-                <p class="text-slate-900 font-black text-sm leading-none">Verified</p>
-              </div>
-            </div>
+        <!-- Stats strip -->
+        <div class="mt-14 flex flex-wrap gap-x-8 gap-y-5">
+          <div>
+            <p class="text-3xl sm:text-4xl font-black text-white leading-none">20<span class="text-teal-300">+</span></p>
+            <p class="text-white/50 text-xs sm:text-sm font-medium mt-1">Years Experience</p>
+          </div>
+          <div class="hidden sm:block w-px bg-white/15 self-stretch"></div>
+          <div>
+            <p class="text-3xl sm:text-4xl font-black text-white leading-none">100<span class="text-teal-300">%</span></p>
+            <p class="text-white/50 text-xs sm:text-sm font-medium mt-1">Patient Satisfaction</p>
+          </div>
+          <div class="hidden sm:block w-px bg-white/15 self-stretch"></div>
+          <div>
+            <p class="text-3xl sm:text-4xl font-black text-white leading-none">Rs.<span class="text-teal-300">4K</span></p>
+            <p class="text-white/50 text-xs sm:text-sm font-medium mt-1">Starting Fee</p>
           </div>
         </div>
       </div>
