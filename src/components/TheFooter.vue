@@ -5,8 +5,10 @@ const quickLinks = [
   { label: 'About',     href: '#about' },
   { label: 'Services',  href: '#services' },
   { label: 'Videos',    href: '#videos' },
+  { label: 'Facebook Videos', href: '#facebook-videos' },
   { label: 'Locations', href: '#locations' },
   { label: 'Reviews',   href: '#reviews' },
+  { label: 'FAQ',       href: '#faq' },
   { label: 'Contact',   href: '#contact' },
 ]
 
@@ -36,7 +38,7 @@ function smoothScroll(href) {
           <ul class="text-xs space-y-1 mb-2 text-slate-500">
             <li>MBBS 🇵🇰 · FCPS Gastroenterology 🇵🇰</li>
             <li>MRCPS Glasgow 🇬🇧 · MACG (USA) 🇺🇸</li>
-            <li>Asst. Professor of Gastroenterology</li>
+            <li>Assoc. Professor of Gastroenterology</li>
             <li>Sheikh Zayed Hospital, Lahore · PMDC Verified</li>
           </ul>
 
@@ -61,7 +63,7 @@ function smoothScroll(href) {
             </a>
             <!-- Facebook -->
             <a
-              href="https://www.facebook.com/share/178hTofn4v/"
+              href="https://www.facebook.com/DrAsifrazazaidi"
               target="_blank"
               rel="noopener noreferrer"
               class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-blue-600 flex items-center justify-center transition-colors"
@@ -178,7 +180,7 @@ function smoothScroll(href) {
             <!-- Facebook -->
             <li>
               <a
-                href="https://www.facebook.com/share/178hTofn4v/"
+                href="https://www.facebook.com/DrAsifrazazaidi"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="hover:text-white transition-colors flex items-center gap-2"

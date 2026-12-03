@@ -61,7 +61,7 @@ function scrollToVideos() {
           Gastroenterologist &amp; Hepatologist
         </p>
         <p class="text-sm sm:text-base font-medium text-teal-300/90 mb-8">
-          Asst. Professor of Gastroenterology · Sheikh Zayed Hospital, Lahore
+          Assoc. Professor of Gastroenterology · Sheikh Zayed Hospital, Lahore
         </p>
         <p class="text-base sm:text-lg text-white/55 max-w-lg mb-10 leading-relaxed">
           20+ years helping patients understand and overcome gut &amp; liver

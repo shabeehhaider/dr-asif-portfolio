@@ -24,7 +24,7 @@ const details = [
   {
     icon: CalendarDaysIcon,
     label: 'Days',
-    value: 'Daily',
+    value: 'Monday – Saturday',
     color: 'text-teal-500',
   },
   {
